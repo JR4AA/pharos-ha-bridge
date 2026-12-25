@@ -1,0 +1,8 @@
+[Unit]
+Description=Report syslog server health every 5 minutes
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=5s
+[Install]
+WantedBy=timers.target

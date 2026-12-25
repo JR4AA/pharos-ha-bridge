@@ -1,0 +1,42 @@
+# Copy to /addon_configs/<...>_pharos_bridge/areas.yaml, change it to match your building, then restart the add-on.
+# Every part is optional. Names, buses, groups and fitting numbers are the ones in your Pharos Designer project.
+
+areas:
+  Meeting Room:                 # must match the project's name if you use room_flag (below)
+    bus: Ground Floor           # DALI interface name
+    group: 1                    # DALI group, if the room has one
+    fittings: [1, 2, 3, 4]      # DALI addresses
+    label: Boardroom            # optional: what people actually call it
+    on: 21                      # trigger numbers that switch it on and off
+    off: 22
+  Corridor:                     # no on/off: shown, but can't be switched
+    bus: Ground Floor
+    fittings: [10, 11]
+
+# Timelines that set fittings directly. The log doesn't say which bus a fitting is on, so this settles it.
+timelines:
+  Evening Scene: {bus: Ground Floor, fittings: [1, 2], level: 128}      # level is 0-254
+
+# DALI groups that cover more than one area, as "bus/group": [fittings]
+groups:
+  Ground Floor/5: [1, 2, 3, 4, 10, 11]
+
+# DMX lights aren't in the log, so their channels are read back from the controller.
+dmx:
+  Stage: {first: 1, last: 8}    # add "universe: 2" if it isn't universe 1
+
+# If wall switches also start and release a marker timeline for each room, such as "ROOM Meeting Room",
+# give the prefix here and the on/off triggers are found for you.
+# room_flag: "ROOM "
+
+# Timelines to turn on in Home Assistant from the start (* matches anything). The rest are added switched off.
+show_timelines: ["Evening *"]
+
+# Fittings with this in their name are on/off only, with no level.
+relay_marker: "(relay)"
+
+# Report a problem if the controller logs nothing for this long.
+silent_minutes: 10
+
+# Set to true if you installed syslog-server/pharos-status.py.
+syslog_reports: false

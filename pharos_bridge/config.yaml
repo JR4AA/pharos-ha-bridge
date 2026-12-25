@@ -1,0 +1,37 @@
+name: "Pharos Bridge"
+version: "0.2.0"
+slug: "pharos_bridge"
+description: "Unofficial: shows a Pharos lighting controller in Home Assistant, and can run its triggers"
+url: "https://github.com/JR4AA/pharos-ha-bridge"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: true
+services:
+  - mqtt:want
+map:
+  - addon_config:ro
+ports:
+  514/udp: 514
+  5514/tcp: 5514
+ports_description:
+  514/udp: "Syslog straight from the controller"
+  5514/tcp: "Log lines forwarded by your syslog server"
+watchdog: "tcp://[HOST]:[PORT:5514]"
+options:
+  pharos_host: null
+  allow_commands: false
+  allow_dimming: false
+  log_level: info
+schema:
+  pharos_host: str
+  syslog_server: str?
+  allow_commands: bool
+  allow_dimming: bool
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
+  log_level: "list(debug|info|warning|error)"

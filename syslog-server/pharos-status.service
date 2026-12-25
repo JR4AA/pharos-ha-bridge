@@ -1,0 +1,5 @@
+[Unit]
+Description=Report syslog server health to the Home Assistant Pharos bridge
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/pharos-status.py
